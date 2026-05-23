@@ -1,0 +1,39 @@
+{
+  "name": "scriptkit",
+  "version": "0.1.0",
+  "module": "mcp.ts",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "scriptkit": "./src/cli.ts"
+  },
+  "scripts": {
+    "check": "biome check .",
+    "cli": "bun run src/cli.ts",
+    "csv-logs": "bun run src/tools/csv-logs/cli.ts",
+    "dev": "PORTLESS_PORT=1355 PORTLESS_HTTPS=0 portless",
+    "format": "biome check --write .",
+    "mcp": "bun run mcp.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "portless": {
+    "name": "mcpkit",
+    "proxy": true,
+    "script": "mcp"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.15",
+    "@types/bun": "latest",
+    "portless": "^0.13.0",
+    "ultracite": "^7.7.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "gpt-tokenizer": "^3.4.0",
+    "zod": "^4.4.3"
+  }
+}
